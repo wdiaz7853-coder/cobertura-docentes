@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
+import { ScheduleStoreProvider } from '@/state/ScheduleStore';
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -47,10 +48,14 @@ function RootLayoutNav() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
-      </Stack>
+      <ScheduleStoreProvider>
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="resultado" options={{ title: 'Impacto de la ausencia' }} />
+          <Stack.Screen name="docente/[id]" options={{ title: 'Editar horario' }} />
+          <Stack.Screen name="curso/[id]" options={{ title: 'Editar horario' }} />
+        </Stack>
+      </ScheduleStoreProvider>
     </ThemeProvider>
   );
 }
